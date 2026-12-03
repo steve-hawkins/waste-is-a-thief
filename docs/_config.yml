@@ -12,15 +12,20 @@ defaults:
       path: ""
     values:
       author: "Steve Hawkins"
+theme: minima
 plugins:
-  - jekyll-remote-theme
-  - jekyll-youtube
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
 header_pages:
   - about.md
   - tags.md
-remote_theme: jekyll/minima
-minima:
-  skin: auto
-  social_links:
-    - { platform: github, user_url: "https://github.com/steve-hawkins"}
-    - { platform: linkedin, user_url: "https://linkedin.com/in/steve--hawkins"}
+github_username: steve-hawkins
+linkedin_username: steve--hawkins
+sass:
+  quiet_deps: true
+  silence_deprecations:
+    - import
+exclude:
+  - AGENTS.md
+  - GEMINI.md

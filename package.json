@@ -1,0 +1,15 @@
+{
+  "name": "waste-is-a-thief",
+  "private": true,
+  "scripts": {
+    "lint:md": "markdownlint 'docs/**/*.md'",
+    "verify": "bash ./scripts/verify_site.sh",
+    "serve": "cd docs && bundle exec jekyll serve --drafts --baseurl=''"
+  },
+  "devDependencies": {
+    "markdownlint-cli": "0.50.1"
+  },
+  "overrides": {
+    "katex": "^0.19.1"
+  }
+}

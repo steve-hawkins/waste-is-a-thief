@@ -7,9 +7,8 @@
 
   // Features to add to the dev container. More info: https://containers.dev/features.
   "features": {
-    "ghcr.io/devcontainers/features/powershell:2": {},
     "ghcr.io/devcontainers/features/node:1": {
-      "version": "lts"
+      "version": "26"
     }
   },
 
@@ -18,31 +17,27 @@
     "vscode": {
       "extensions": [
         // general editing
-        "google.geminicodeassist",
-        "google.gemini-cli-vscode-ide-companion",
         "streetsidesoftware.code-spell-checker",
         "yzhang.markdown-all-in-one",
         "davidanson.vscode-markdownlint",
         "esbenp.prettier-vscode",
         "eamodio.gitlens",
-        "ms-vscode.powershell",
         "redhat.vscode-yaml"
       ]
     }
   },
 
+  // Ensure ~/.local/bin (used by agy CLI) is on PATH
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin"
+  },
+
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
-  // "forwardPorts": [4000],
+  "forwardPorts": [4000],
 
   // Run commands after the container is created.
-  "postCreateCommand": "pwsh ./.devcontainer/postCreateScript.ps1",
+  "postCreateCommand": "bash ./scripts/devcontainer-setup.sh",
 
   // Run commands when the container is created or the content updates.
-  "updateContentCommand": "cd docs && bundle install"
-
-  // Configure tool-specific properties.
-  // "customizations": {},
-
-  // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
-  // "remoteUser": "root"
+  "updateContentCommand": "npm ci && cd docs && (bundle check || bundle install)"
 }

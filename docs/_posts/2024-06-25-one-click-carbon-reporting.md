@@ -11,5 +11,4 @@ I have had the recent opportunity to meet the great people of Icebreaker One pro
 
 I could try and write in more detail about the intent of Project Perseus, but they have spent the time and effort on this fantastic video:
 
-<!-- markdownlint-disable-next-line MD034 -->
-{% youtube "vJVj6fM1GJw" %}
+{% include youtube.html id="vJVj6fM1GJw" title="Project Perseus overview" %}
