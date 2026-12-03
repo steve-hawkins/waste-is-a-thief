@@ -1,1 +1,4 @@
 docs/_site
+docs/.jekyll-cache
+docs/.bundle
+node_modules

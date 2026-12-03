@@ -1,17 +1,17 @@
-source 'https://rubygems.org'
+source "https://rubygems.org"
 
-gem "github-pages", group: :jekyll_plugins
-
-git "https://github.com/jekyll/minima", branch: "2.5-stable" do
-  gem "minima"
-end
+gem "jekyll", "~> 4.4"
+gem "minima", "~> 2.5"
 
 group :jekyll_plugins do
-  gem "jekyll-remote-theme"
-  gem "jekyll-youtube"
+  gem "jekyll-feed", "~> 0.18"
+  gem "jekyll-seo-tag", "~> 2.9"
+  gem "jekyll-sitemap", "~> 1.4"
 end
 
 gem "csv"
 gem "webrick", "~> 1.9"
 
-gem "html-proofer", "~> 5.0"
+group :development, :test do
+  gem "html-proofer", "~> 5.2"
+end
